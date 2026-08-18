@@ -16,13 +16,15 @@ logger = logging.getLogger(__name__)
 
 class WhatsAppConfig:
     """Class to securely manage and validate API credentials."""
-    def __init__(self):
-        load_dotenv()
+    def __init__(self, api_token=None, phone_number_id=None, business_account_id=None, api_version=None):
+        # Load from .env only if arguments are not provided (e.g., CLI usage)
+        if not any([api_token, phone_number_id]):
+            load_dotenv()
 
-        self.api_token = os.getenv("WHATSAPP_API_TOKEN")
-        self.phone_number_id = os.getenv("WHATSAPP_PHONE_NUMBER_ID")
-        self.business_account_id = os.getenv("WHATSAPP_BUSINESS_ACCOUNT_ID")
-        self.api_version = os.getenv("WHATSAPP_API_VERSION", "v18.0")
+        self.api_token = api_token or os.getenv("WHATSAPP_API_TOKEN")
+        self.phone_number_id = phone_number_id or os.getenv("WHATSAPP_PHONE_NUMBER_ID")
+        self.business_account_id = business_account_id or os.getenv("WHATSAPP_BUSINESS_ACCOUNT_ID")
+        self.api_version = api_version or os.getenv("WHATSAPP_API_VERSION", "v18.0")
 
         self._validate_config()
 
